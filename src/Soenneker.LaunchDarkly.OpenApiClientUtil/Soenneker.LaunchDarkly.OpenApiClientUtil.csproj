@@ -47,6 +47,6 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.LaunchDarkly.HttpClients" Version="11.0.136" />
-        <PackageReference Include="Soenneker.LaunchDarkly.OpenApiClient" Version="11.0.100" />
+        <PackageReference Include="Soenneker.LaunchDarkly.OpenApiClient" Version="11.0.101" />
     </ItemGroup>
 </Project>
