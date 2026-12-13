@@ -18,9 +18,10 @@ public sealed class LaunchDarklyOpenApiClientUtil : ILaunchDarklyOpenApiClientUt
 
     public LaunchDarklyOpenApiClientUtil(ILaunchDarklyOpenApiHttpClient httpClientUtil)
     {
-        _client = new AsyncSingleton<LaunchDarklyOpenApiClient>(async token =>
+        _client = new AsyncSingleton<LaunchDarklyOpenApiClient>(httpClientUtil, static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var clientProvider = (ILaunchDarklyOpenApiHttpClient)state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
             var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
 
