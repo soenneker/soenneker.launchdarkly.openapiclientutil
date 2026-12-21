@@ -14,6 +14,7 @@ namespace Soenneker.LaunchDarkly.OpenApiClientUtil;
 /// <inheritdoc cref="ILaunchDarklyOpenApiClientUtil" />
 public sealed class LaunchDarklyOpenApiClientUtil : ILaunchDarklyOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<LaunchDarklyOpenApiClient> _client;
 
     public LaunchDarklyOpenApiClientUtil(ILaunchDarklyOpenApiHttpClient httpClientUtil)
@@ -23,7 +24,7 @@ public sealed class LaunchDarklyOpenApiClientUtil : ILaunchDarklyOpenApiClientUt
             var clientProvider = (ILaunchDarklyOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
             return new LaunchDarklyOpenApiClient(requestAdapter);
         });
